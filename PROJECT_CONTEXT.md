@@ -43,5 +43,13 @@ Record mode calls any OpenAI-compatible endpoint with `urllib`.
 ## Skills that fit
 superpowers test-driven-development, systematic-debugging, verification-before-completion.
 
+## Next work
+- Run record mode once a free endpoint is reachable, then regenerate the README.
+- Have a person read the lessons as a first-time reader.
+- Tag v0.1.0 after the human checks in README pass.
+
+## Agent rules
+See AGENTS.md. Hard rules and commands live there.
+
 ## Do not read
 `.venv/`, `logs/`, `docs/build/BUILD_PROMPT.md` unless you need the full brief.
