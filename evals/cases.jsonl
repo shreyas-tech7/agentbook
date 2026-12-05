@@ -1,0 +1,10 @@
+{"id": "E01", "pattern": "tool_loop", "run": "example", "input": "Add two numbers with the add tool, then answer.", "expect_stop": "done", "expect_calls": 2}
+{"id": "E02", "pattern": "tool_loop", "run": "failure", "input": "A stuck model asks for the same tool on every turn.", "expect_stop": "max_steps", "expect_calls": 5}
+{"id": "E03", "pattern": "router", "run": "failure", "input": "The model rambles instead of giving a route label.", "expect_stop": "fallback", "expect_calls": 1}
+{"id": "E04", "pattern": "human_approval", "run": "example", "input": "Delete old.log. The approver says yes to old.log only.", "expect_stop": "done", "expect_calls": 3}
+{"id": "E05", "pattern": "human_approval", "run": "failure", "input": "The model asks to delete notes.txt. The approver says no.", "expect_stop": "denied", "expect_calls": 2}
+{"id": "E06", "pattern": "orchestrator", "run": "failure", "input": "The lead asks for far more workers than the cap allows.", "expect_stop": "too_many_workers", "expect_calls": 1}
+{"id": "E07", "pattern": "handoff", "run": "failure", "input": "Refunds and shipping keep handing the task back and forth.", "expect_stop": "max_handoffs", "expect_calls": 4}
+{"id": "E08", "pattern": "budgets", "run": "failure", "input": "The model reads note after note and never answers.", "expect_stop": "max_tokens", "expect_calls": 5}
+{"id": "E09", "pattern": "retrieval", "run": "failure", "input": "The model cites a document id that no search returned.", "expect_stop": "bad_citation", "expect_calls": 2}
+{"id": "E10", "pattern": "memory", "run": "failure", "input": "The user pastes a very long log into the chat.", "expect_stop": "cut", "expect_calls": 3}

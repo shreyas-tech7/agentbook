@@ -113,6 +113,29 @@ Then read the book in order:
 
 To try record mode, copy `.env.example` to your shell, set the three variables and run `python scripts/record_demo.py`. Then run `python scripts/gen_readme.py` to put the live numbers in this README.
 
+## Test, lint and deploy
+
+- Test: `./init.sh` runs every test, the README check and the link check.
+- Lint: `uvx ruff check .` checks style and common bugs.
+- Deploy: there is nothing to deploy. The book is the repo. See [RUNBOOK.md](RUNBOOK.md).
+
+## Environment variables
+
+Only record mode reads these. Tests never do. See [.env.example](.env.example).
+
+- `AGENTBOOK_BASE_URL`: the OpenAI-compatible endpoint.
+- `AGENTBOOK_MODEL`: the model name.
+- `AGENTBOOK_API_KEY`: the key. Keep it in your shell.
+
+## Folder map
+
+- `agentbook/patterns/`: one file per pattern.
+- `docs/lessons/`: one lesson per pattern.
+- `exercises/` and `solutions/`: the exercises and their answers.
+- `tests/`: one test file per pattern, plus rule tests.
+- `results/`: call counts written by scripts.
+- `evals/`: expected stop reasons for scripted runs.
+
 ## Limits
 
 - Record mode has not run. The build machine could not reach a free provider. All numbers come from the FakeModel.

@@ -2,6 +2,18 @@
 
 One line for each choice: what I picked, what else I weighed, and why.
 
+---
+
+## D-024: December 2026 cleanup
+- Date: 2026-12-02
+- Status: Accepted
+- Decision: December 2026 cleanup: standard files, CI checks, fixes listed in PR
+- Why: Every repo should carry the same agent rules, runbook, secret scan and required-files check, so any agent can pick it up safely.
+- Options we skipped: Leave the repo as it was (no shared rules, no secret scan in CI). Rewrite the docs from scratch (loses good existing content).
+- Undo cost: low. Revert the merge commit.
+
+## Earlier decisions
+
 1. Name: `agentbook`. PyPI and npm both answered 404 on 2026-11-20. A web search found agent books with other names and one GitHub Pages site at arivero.github.io/agentbook, which reads as a written book, not a well-known code project. Backups `patternbook` (npm 200, taken) and `agentpatterns` were not needed.
 2. Remote: a local bare Git remote stands in for GitHub, because this session has no working GitHub token. Weighed waiting for GitHub. Rejected, nobody can answer.
 3. Model interface: one method, `complete(messages, tools) -> Reply`. A Reply holds text or one tool call. Weighed returning several tool calls. One call keeps every loop easy to read.
